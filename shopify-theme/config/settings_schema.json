@@ -89,13 +89,13 @@
         "type": "text",
         "id": "whatsapp_number",
         "label": "Número WhatsApp (DDI + DDD + número)",
-        "default": "+5511000000000"
+        "default": "+5511971707515"
       },
       {
         "type": "text",
         "id": "phone",
         "label": "Telefone",
-        "default": "+55 11 0000-0000"
+        "default": "+55 11 97170-7515"
       },
       {
         "type": "text",

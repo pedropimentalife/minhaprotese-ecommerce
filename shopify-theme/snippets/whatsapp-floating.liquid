@@ -4,7 +4,7 @@
   um endpoint configurável (settings.ai_endpoint). Quando o endpoint não estiver definido,
   o botão "Falar agora" abre WhatsApp diretamente.
 {%- endcomment -%}
-{%- assign whatsapp_raw = settings.whatsapp_number | default: '+5511000000000' -%}
+{%- assign whatsapp_raw = settings.whatsapp_number | default: '+5511971707515' -%}
 {%- assign whatsapp_clean = whatsapp_raw | replace: '+', '' | replace: ' ', '' | replace: '-', '' | replace: '(', '' | replace: ')', '' -%}
 
 <div id="mp-chat" class="mp-chat" data-whatsapp="{{ whatsapp_clean }}" data-ai-endpoint="{{ settings.ai_endpoint }}">
