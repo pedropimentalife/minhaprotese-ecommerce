@@ -3,11 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#14B4B4">
+    <meta name="theme-color" content="#0D1B2A">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'icon.svg' | asset_url }}">
     {%- endif -%}
 
     <title>
@@ -24,9 +26,22 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Newsreader:ital,wght@1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {%- comment -%} Cores editáveis no editor de tema (Configurações › Cores) {%- endcomment -%}
+    <style>
+      :root {
+        --blue-700: {{ settings.color_primary | default: '#1E5BB8' }};
+        --orange-500: {{ settings.color_accent | default: '#F28C28' }};
+        --navy-900: {{ settings.color_navy | default: '#0D1B2A' }};
+        --text-primary: {{ settings.color_navy | default: '#0D1B2A' }};
+        --bg-soft: {{ settings.color_surface_soft | default: '#F7F8FA' }};
+      }
+    </style>
+
+    {%- if settings.head_extra != blank -%}{{ settings.head_extra }}{%- endif -%}
 
     <script>
       document.documentElement.classList.add('js');
