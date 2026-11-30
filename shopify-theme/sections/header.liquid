@@ -1,42 +1,86 @@
+{%- comment -%}
+  Cabeçalho v2 — portado de docs/app/index.html:
+  barra de confiança navy + logo, busca e ícones + linha de categorias.
+{%- endcomment -%}
+{%- if section.settings.show_trustbar -%}
+  <div class="trustbar">
+    <div class="container trustbar__inner">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'trust_item' -%}
+          <span class="trustbar__item" {{ block.shopify_attributes }}>
+            {% render 'icon', name: block.settings.icon, size: 14 %}
+            {{ block.settings.text }}
+          </span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
 <header class="site-header" role="banner">
-  <div class="container site-header__inner">
+  <div class="container site-header__main">
     <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
       {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 220 | image_tag: alt: shop.name, loading: 'eager', height: 36 }}
+        {{ section.settings.logo | image_url: width: 480 | image_tag: alt: shop.name, loading: 'eager' }}
       {%- else -%}
-        {% render 'logo-inline' %}
+        <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" width="240" height="56">
       {%- endif -%}
     </a>
 
-    <nav class="site-header__nav" role="navigation" aria-label="Menu principal">
-      {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}"{% if link.active %} class="is-active"{% endif %}>{{ link.title }}</a>
-      {%- endfor -%}
-    </nav>
+    <form class="site-header__search" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      <input type="hidden" name="type" value="product">
+      <button type="submit" aria-label="Buscar">{% render 'icon', name: 'search', size: 18 %}</button>
+    </form>
 
     <div class="site-header__actions">
-      <a href="{{ routes.search_url }}" class="icon-btn" aria-label="Buscar">
-        {% render 'icon', name: 'search' %}
+      <a href="{{ routes.search_url }}" class="icon-btn site-header__search-icon" aria-label="Buscar">
+        {% render 'icon', name: 'search', size: 22 %}
       </a>
-      <a href="{{ routes.account_url }}" class="icon-btn" aria-label="Minha conta">
-        {% render 'icon', name: 'user' %}
-      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-btn site-header__account" aria-label="Minha conta">
+          {% render 'icon', name: 'user', size: 22 %}
+        </a>
+      {%- endif -%}
       <a href="{{ routes.cart_url }}" class="icon-btn" aria-label="Carrinho">
-        {% render 'icon', name: 'bag' %}
-        {%- if cart.item_count > 0 -%}
-          <span class="icon-btn__count" data-cart-count>{{ cart.item_count }}</span>
-        {%- endif -%}
+        {% render 'icon', name: 'bag', size: 22 %}
+        <span class="icon-btn__count" data-cart-count{% if cart.item_count == 0 %} style="display:none;"{% endif %}>{{ cart.item_count }}</span>
       </a>
-      <button class="site-header__toggle" type="button" aria-label="Abrir menu" data-mobile-menu-toggle>
-        {% render 'icon', name: 'menu' %}
+      <button class="site-header__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" data-mobile-menu-toggle>
+        {% render 'icon', name: 'menu', size: 22 %}
       </button>
     </div>
   </div>
 
+  <nav class="site-nav" aria-label="Categorias">
+    <div class="container site-nav__inner">
+      {%- if section.settings.menu.links.size > 0 -%}
+        {%- for link in section.settings.menu.links -%}
+          {%- assign t = link.title | downcase -%}
+          <a href="{{ link.url }}" class="{% if link.active %}is-active{% endif %}{% if t contains 'oferta' %} is-orange{% endif %}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Fallback enquanto o menu "main-menu" não estiver montado no admin {%- endcomment -%}
+        <a href="{{ routes.collections_url }}/proteses">Próteses</a>
+        <a href="{{ routes.collections_url }}/orteses">Órteses</a>
+        <a href="{{ routes.collections_url }}/mobilidade">Mobilidade</a>
+        <a href="{{ routes.collections_url }}/acessorios">Acessórios</a>
+        <a href="{{ routes.collections_url }}/vendors">Marcas</a>
+        <a href="{{ routes.collections_url }}/ofertas" class="is-orange">Ofertas</a>
+      {%- endif -%}
+    </div>
+  </nav>
+
   <div class="site-header__mobile-nav" hidden data-mobile-menu>
-    <nav>
+    <nav aria-label="Menu">
       {%- for link in section.settings.menu.links -%}
         <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- else -%}
+        <a href="{{ routes.collections_url }}/proteses">Próteses</a>
+        <a href="{{ routes.collections_url }}/orteses">Órteses</a>
+        <a href="{{ routes.collections_url }}/mobilidade">Mobilidade</a>
+        <a href="{{ routes.collections_url }}/acessorios">Acessórios</a>
+        <a href="{{ routes.collections_url }}/ofertas">Ofertas</a>
       {%- endfor -%}
     </nav>
   </div>
@@ -46,8 +90,32 @@
 {
   "name": "Cabeçalho",
   "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo (PNG/SVG)" },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
-  ]
+    { "type": "image_picker", "id": "logo", "label": "Logo (PNG/SVG)", "info": "Se vazio, usa o logo v2 que vem no tema (assets/logo.svg)." },
+    { "type": "link_list", "id": "menu", "label": "Menu de categorias", "default": "main-menu", "info": "Links com 'Oferta' no nome ficam em laranja." },
+    { "type": "checkbox", "id": "show_trustbar", "label": "Mostrar barra de confiança (topo navy)", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Item de confiança",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícone", "default": "shield", "options": [
+          { "value": "shield", "label": "Escudo" },
+          { "value": "headphones", "label": "Atendimento" },
+          { "value": "truck", "label": "Caminhão" },
+          { "value": "card", "label": "Cartão" }
+        ] },
+        { "type": "text", "id": "text", "label": "Texto", "default": "Compra segura" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "trust_item", "settings": { "icon": "shield", "text": "Compra segura" } },
+      { "type": "trust_item", "settings": { "icon": "headphones", "text": "Atendimento especializado" } },
+      { "type": "trust_item", "settings": { "icon": "truck", "text": "Entrega para todo o Brasil" } }
+    ]
+  }
 }
 {% endschema %}

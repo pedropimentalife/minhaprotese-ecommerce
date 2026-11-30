@@ -2,7 +2,16 @@
   "type": "header",
   "name": "Cabeçalho",
   "sections": {
-    "header": { "type": "header" }
+    "header": {
+      "type": "header",
+      "settings": { "menu": "main-menu", "show_trustbar": true },
+      "blocks": {
+        "t1": { "type": "trust_item", "settings": { "icon": "shield", "text": "Compra segura" } },
+        "t2": { "type": "trust_item", "settings": { "icon": "headphones", "text": "Atendimento especializado" } },
+        "t3": { "type": "trust_item", "settings": { "icon": "truck", "text": "Entrega para todo o Brasil" } }
+      },
+      "block_order": ["t1", "t2", "t3"]
+    }
   },
   "order": ["header"]
 }

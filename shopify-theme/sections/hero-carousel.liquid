@@ -1,0 +1,160 @@
+{%- comment -%}
+  Carrossel de banners v2 — portado de docs/app/app.js (renderHome + initCarousel).
+  Desktop/tablet: mostra a imagem do banner (2:1, 1800x900).
+  Mobile (≤ 720px): esconde a imagem e mostra a versão em HTML (título, subtítulo,
+  botão e pilares), porque o banner inteiro fica ilegível em tela pequena.
+  Cada slide é um bloco editável no editor de tema.
+{%- endcomment -%}
+<section class="hero-carousel" aria-label="Banners de destaque" aria-roledescription="carrossel" data-carousel data-interval="{{ section.settings.interval | times: 1000 }}">
+  <div class="hero-carousel__track">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- assign link = b.link | default: '/collections/all' -%}
+      {%- assign alt = b.image_alt | default: b.cta_label | escape -%}
+      <div class="hero-carousel__slide{% if forloop.first %} is-active{% endif %}" data-slide="{{ forloop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} de {{ section.blocks.size }}" {{ block.shopify_attributes }}>
+        <a class="hero-carousel__img-link" href="{{ link }}" aria-label="{{ alt }}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">
+          {%- if b.image != blank -%}
+            {%- if forloop.first -%}
+              {{ b.image | image_url: width: 1800 | image_tag: class: 'hero-carousel__img', alt: alt, loading: 'eager', fetchpriority: 'high', widths: '900, 1200, 1500, 1800', sizes: '100vw' }}
+            {%- else -%}
+              {{ b.image | image_url: width: 1800 | image_tag: class: 'hero-carousel__img', alt: alt, loading: 'lazy', widths: '900, 1200, 1500, 1800', sizes: '100vw' }}
+            {%- endif -%}
+          {%- elsif b.fallback_asset != 'none' -%}
+            <img class="hero-carousel__img" src="{{ b.fallback_asset | append: '.jpg' | asset_url }}" alt="{{ alt }}" width="1800" height="900" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          {%- endif -%}
+        </a>
+
+        <div class="hero-carousel__mobile">
+          <img class="hcm__logo" src="{{ 'logo.svg' | asset_url }}" alt="" width="206" height="48" loading="lazy">
+          <h2 class="hcm__title">
+            {%- if b.title_pre != blank -%}<span class="hcm__title-line">{{ b.title_pre }}</span>{%- endif -%}
+            {%- if b.title_accent != blank -%}<span class="hcm__title-line"><span class="hcm__accent">{{ b.title_accent }}</span></span>{%- endif -%}
+            {%- if b.title_post != blank -%}<span class="hcm__title-line">{{ b.title_post }}{% if b.title_dot %}<span class="hcm__dot">.</span>{% endif %}</span>{%- endif -%}
+          </h2>
+          {%- if b.subtitle != blank -%}<p class="hcm__subtitle">{{ b.subtitle }}</p>{%- endif -%}
+          {%- if b.cta_label != blank -%}
+            <a href="{{ link }}" class="btn btn--{{ b.cta_style }} btn--lg hcm__cta" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">
+              {%- if b.cta_cart_icon -%}{% render 'icon', name: 'bag', size: 18 %}{%- endif -%}
+              {{ b.cta_label }}
+              {% render 'icon', name: 'arrow-right', size: 16 %}
+            </a>
+          {%- endif -%}
+
+          {%- assign pillar_count = 0 -%}
+          {%- if b.p1_title != blank -%}{%- assign pillar_count = pillar_count | plus: 1 -%}{%- endif -%}
+          {%- if b.p2_title != blank -%}{%- assign pillar_count = pillar_count | plus: 1 -%}{%- endif -%}
+          {%- if b.p3_title != blank -%}{%- assign pillar_count = pillar_count | plus: 1 -%}{%- endif -%}
+          {%- if b.p4_title != blank -%}{%- assign pillar_count = pillar_count | plus: 1 -%}{%- endif -%}
+          {%- if pillar_count > 0 -%}
+            <div class="hcm__pillars hcm__pillars--{{ pillar_count }}">
+              {%- for i in (1..4) -%}
+                {%- capture k_icon -%}p{{ i }}_icon{%- endcapture -%}
+                {%- capture k_title -%}p{{ i }}_title{%- endcapture -%}
+                {%- capture k_sub -%}p{{ i }}_sub{%- endcapture -%}
+                {%- if b[k_title] != blank -%}
+                  <div class="hcm__pillar">
+                    <span class="hcm__pillar-icon">{% render 'icon', name: b[k_icon], size: 20 %}</span>
+                    <div>
+                      <strong>{{ b[k_title] }}</strong>
+                      <span>{{ b[k_sub] }}</span>
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <button type="button" class="hero-carousel__arrow hero-carousel__arrow--prev" data-prev aria-label="Slide anterior">
+      {% render 'icon', name: 'chevron-left', size: 22 %}
+    </button>
+    <button type="button" class="hero-carousel__arrow hero-carousel__arrow--next" data-next aria-label="Próximo slide">
+      {% render 'icon', name: 'chevron-right', size: 22 %}
+    </button>
+    <div class="hero-carousel__dots" role="tablist" aria-label="Selecionar slide">
+      {%- for block in section.blocks -%}
+        <button type="button" class="hero-carousel__dot{% if forloop.first %} is-active{% endif %}" data-goto="{{ forloop.index0 }}" aria-label="Ir para slide {{ forloop.index }}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Carrossel de banners",
+  "class": "section-hero-carousel",
+  "settings": [
+    { "type": "range", "id": "interval", "label": "Troca automática a cada", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Banner",
+      "limit": 6,
+      "settings": [
+        { "type": "header", "content": "Imagem (desktop e tablet)" },
+        { "type": "image_picker", "id": "image", "label": "Banner", "info": "Proporção 2:1, ideal 1800 × 900 px." },
+        { "type": "select", "id": "fallback_asset", "label": "Banner padrão do tema (se nenhuma imagem for enviada)", "default": "none", "options": [
+          { "value": "none", "label": "Nenhum" },
+          { "value": "banner-proteses-orteses", "label": "Próteses e Órteses" },
+          { "value": "banner-mobilidade", "label": "Mobilidade, autonomia" },
+          { "value": "banner-tecnologia", "label": "Tecnologia e cuidado" }
+        ] },
+        { "type": "text", "id": "image_alt", "label": "Texto alternativo da imagem" },
+        { "type": "url", "id": "link", "label": "Link do banner" },
+        { "type": "header", "content": "Versão mobile (texto)" },
+        { "type": "text", "id": "title_pre", "label": "Título — linha 1" },
+        { "type": "text", "id": "title_accent", "label": "Título — destaque em laranja" },
+        { "type": "text", "id": "title_post", "label": "Título — linha final" },
+        { "type": "checkbox", "id": "title_dot", "label": "Ponto laranja no fim do título", "default": false },
+        { "type": "textarea", "id": "subtitle", "label": "Subtítulo" },
+        { "type": "text", "id": "cta_label", "label": "Botão — texto", "default": "Ver produtos" },
+        { "type": "select", "id": "cta_style", "label": "Botão — cor", "default": "primary", "options": [
+          { "value": "primary", "label": "Azul" },
+          { "value": "orange", "label": "Laranja" }
+        ] },
+        { "type": "checkbox", "id": "cta_cart_icon", "label": "Botão — ícone de sacola", "default": false },
+        { "type": "header", "content": "Pilares (mobile, opcional)" },
+        { "type": "select", "id": "p1_icon", "label": "Pilar 1 — ícone", "default": "shield-plain", "options": [
+          { "value": "shield-plain", "label": "Escudo" }, { "value": "user", "label": "Pessoa" }, { "value": "badge", "label": "Selo" },
+          { "value": "truck", "label": "Caminhão" }, { "value": "headphones", "label": "Atendimento" }
+        ] },
+        { "type": "text", "id": "p1_title", "label": "Pilar 1 — título" },
+        { "type": "text", "id": "p1_sub", "label": "Pilar 1 — texto" },
+        { "type": "select", "id": "p2_icon", "label": "Pilar 2 — ícone", "default": "user", "options": [
+          { "value": "shield-plain", "label": "Escudo" }, { "value": "user", "label": "Pessoa" }, { "value": "badge", "label": "Selo" },
+          { "value": "truck", "label": "Caminhão" }, { "value": "headphones", "label": "Atendimento" }
+        ] },
+        { "type": "text", "id": "p2_title", "label": "Pilar 2 — título" },
+        { "type": "text", "id": "p2_sub", "label": "Pilar 2 — texto" },
+        { "type": "select", "id": "p3_icon", "label": "Pilar 3 — ícone", "default": "badge", "options": [
+          { "value": "shield-plain", "label": "Escudo" }, { "value": "user", "label": "Pessoa" }, { "value": "badge", "label": "Selo" },
+          { "value": "truck", "label": "Caminhão" }, { "value": "headphones", "label": "Atendimento" }
+        ] },
+        { "type": "text", "id": "p3_title", "label": "Pilar 3 — título" },
+        { "type": "text", "id": "p3_sub", "label": "Pilar 3 — texto" },
+        { "type": "select", "id": "p4_icon", "label": "Pilar 4 — ícone", "default": "headphones", "options": [
+          { "value": "shield-plain", "label": "Escudo" }, { "value": "user", "label": "Pessoa" }, { "value": "badge", "label": "Selo" },
+          { "value": "truck", "label": "Caminhão" }, { "value": "headphones", "label": "Atendimento" }
+        ] },
+        { "type": "text", "id": "p4_title", "label": "Pilar 4 — título" },
+        { "type": "text", "id": "p4_sub", "label": "Pilar 4 — texto" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Carrossel de banners",
+      "blocks": [
+        { "type": "slide", "settings": { "fallback_asset": "banner-proteses-orteses", "link": "/collections/proteses", "title_pre": "Próteses", "title_post": "e Órteses", "subtitle": "Tecnologia e conforto para cada etapa.", "cta_label": "Explorar categoria" } },
+        { "type": "slide", "settings": { "fallback_asset": "banner-mobilidade", "link": "/collections/mobilidade", "title_pre": "Mobilidade, autonomia", "title_post": "e possibilidades", "title_dot": true, "cta_label": "Conheça as categorias", "cta_style": "orange" } },
+        { "type": "slide", "settings": { "fallback_asset": "banner-tecnologia", "link": "/collections/all", "title_pre": "Tecnologia e cuidado para", "title_accent": "cada passo", "title_post": "da sua jornada.", "cta_label": "Ver produtos" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
