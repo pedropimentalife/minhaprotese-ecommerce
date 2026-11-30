@@ -41,22 +41,28 @@
       </a>
 
       <form class="site-header__search" onsubmit="event.preventDefault(); location.hash='#search?q='+encodeURIComponent(this.q.value);">
-        <input type="search" name="q" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+        <input type="search" name="q" placeholder="Buscar por produto, marca ou código..." aria-label="Buscar produtos">
         <button type="submit" aria-label="Buscar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
       </form>
 
       <div class="site-header__actions">
-        <a href="#" class="icon-btn" aria-label="Minha conta">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
-        </a>
-        <a href="#cart" class="icon-btn" aria-label="Carrinho">
+        <a href="#cart" class="icon-btn icon-btn--label" aria-label="Carrinho">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 14H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span class="icon-btn__count" data-cart-count style="display:none;">0</span>
+          <span>Carrinho</span>
         </a>
       </div>
     </div>
+
+    <!-- Busca sempre visível no celular -->
+    <form class="site-header__search site-header__search--mobile" onsubmit="event.preventDefault(); location.hash='#search?q='+encodeURIComponent(this.q.value);">
+      <input type="search" name="q" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      <button type="submit" aria-label="Buscar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
 
     <!-- Menu de categorias -->
     <nav class="site-nav" aria-label="Categorias">
@@ -67,6 +73,10 @@
         <a href="#cat/acessorios">Acessórios</a>
         <a href="#brands">Marcas</a>
         <a href="#cat/ofertas" class="is-orange">Ofertas</a>
+        <a href="https://wa.me/5511971707515" target="_blank" rel="noopener" class="site-nav__help">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.94A8 8 0 1 1 8 19.55L3 21z"/></svg>
+          Fale com um especialista
+        </a>
       </div>
     </nav>
   </header>
@@ -95,7 +105,7 @@
         <div class="site-footer__col">
           <h4>Atendimento</h4>
           <ul>
-            <li><a href="https://wa.me/5511000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://wa.me/5511971707515" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href="#">Como comprar</a></li>
             <li><a href="#">Frete e prazos</a></li>
             <li><a href="#">Trocas e devoluções</a></li>
@@ -106,7 +116,7 @@
           <h4>Contato</h4>
           <ul>
             <li>contato@minhaprotese.com.br</li>
-            <li>+55 11 0000-0000</li>
+            <li>+55 11 97170-7515</li>
             <li style="margin-top: 12px;">São Paulo · SP</li>
           </ul>
         </div>
@@ -117,6 +127,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- Menu inferior do celular -->
+  <nav class="tabbar" aria-label="Atalhos">
+    <a href="#" data-tab="home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Início
+    </a>
+    <a href="#categorias" data-tab="categorias">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      Categorias
+    </a>
+    <a href="#brands" data-tab="brands">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m9 13.5-1.5 7.5 4.5-3 4.5 3-1.5-7.5"/></svg>
+      Marcas
+    </a>
+    <a href="https://wa.me/5511971707515" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.94A8 8 0 1 1 8 19.55L3 21z"/></svg>
+      Ajuda
+    </a>
+    <a href="#cart" data-tab="cart">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 14H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="icon-btn__count" data-cart-count style="display:none;">0</span>
+      Carrinho
+    </a>
+  </nav>
 
   <!-- Chat IA flutuante -->
   <div id="mp-chat" class="mp-chat" aria-live="polite">
@@ -147,7 +182,7 @@
         <button class="btn btn--primary btn--sm">Enviar</button>
       </form>
       <div class="mp-chat__cta">
-        <a href="https://wa.me/5511000000000" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">
+        <a href="https://wa.me/5511971707515" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.94A8 8 0 1 1 8 19.55L3 21z"/></svg>
           Falar no WhatsApp agora
         </a>
