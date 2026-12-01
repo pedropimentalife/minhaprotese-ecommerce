@@ -2,7 +2,17 @@
   "type": "footer",
   "name": "Rodapé",
   "sections": {
-    "footer": { "type": "footer" }
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "cnpj": "39.644.980/0001-09",
+        "address": "Av. Aruanã, 280, sala 7 · Barueri · SP · CEP 06460-010",
+        "phone": "+55 11 97170-7515",
+        "whatsapp": "+5511971707515"
+      }
+    }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }
