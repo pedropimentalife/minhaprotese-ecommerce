@@ -21,7 +21,7 @@
         </span>
         <div>
           <strong style="display:block; font-size:14px; color:#fff; font-family: var(--font-title);">Atendimento minhaprotese</strong>
-          <span style="font-size:12px; color: rgba(255,255,255,0.7);">Em média respondemos em 2 min</span>
+          <span style="font-size:12px; color: rgba(255,255,255,0.7);">{% if settings.ai_endpoint != blank %}Assistente virtual{% else %}Continua no WhatsApp{% endif %}</span>
         </div>
       </div>
       <button type="button" class="mp-chat__close" aria-label="Fechar" data-mp-toggle>
@@ -31,7 +31,11 @@
 
     <div class="mp-chat__messages" data-mp-messages>
       <div class="mp-chat__msg mp-chat__msg--in">
-        Oi! Aqui é a equipe da <em>minhaprotese.com.br</em>. Conta pra gente o que você está procurando — pode falar do componente, do paciente ou da prescrição.
+        {%- if settings.ai_endpoint != blank -%}
+          Oi! Sou o assistente virtual da <em>minhaprotese.com.br</em> e ajudo a encontrar produtos no catálogo. Para falar com um especialista, toque no botão verde abaixo.
+        {%- else -%}
+          Oi! Escreva aqui o que você procura e toque no botão verde: a conversa continua com um especialista no WhatsApp, já com a sua mensagem.
+        {%- endif -%}
       </div>
     </div>
 
@@ -48,8 +52,8 @@
     </form>
 
     <div class="mp-chat__cta">
-      <a id="mp-chat-wa-link" href="https://wa.me/{{ whatsapp_clean }}" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">
-        {% render 'icon', name: 'whatsapp', size: 18 %} Falar no WhatsApp agora
+      <a id="mp-chat-wa-link" href="https://wa.me/{{ whatsapp_clean }}?text={{ 'Olá! Vim pelo site minhaprotese.com.br e quero ajuda para escolher um produto.' | url_encode }}" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">
+        {% render 'icon', name: 'whatsapp', size: 18 %} Falar com um especialista
       </a>
     </div>
   </div>
@@ -107,17 +111,17 @@
         .then(function (r) { return r.json(); })
         .then(function (data) {
           typing.remove();
-          append(data.reply || 'Recebido. Logo te respondemos pelo WhatsApp.', 'in');
+          append(data.reply || 'Essa eu não sei responder. Toque em "Falar com um especialista" abaixo e a equipe continua com você no WhatsApp.', 'in');
         })
         .catch(function () {
           typing.remove();
-          append('No momento estamos sem conexão com o assistente. Toque em "Falar no WhatsApp agora" abaixo que te respondemos por lá.', 'in');
+          append('O assistente está fora do ar agora. Toque em "Falar com um especialista" abaixo e a equipe continua com você no WhatsApp.', 'in');
         });
     } else {
       // Fallback sem IA: orienta para WhatsApp humano
       setTimeout(function () {
         typing.remove();
-        append('Recebemos sua mensagem. Para uma resposta na hora, toque em "Falar no WhatsApp agora" abaixo.', 'in');
+        append('Agora toque em "Falar com um especialista" abaixo. Sua mensagem já vai escrita no WhatsApp.', 'in');
       }, 800);
     }
   });

@@ -8,11 +8,11 @@
           <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" class="site-footer__logo" width="206" height="48" loading="lazy">
         {%- endif -%}
         <p class="meta" style="margin-top: 20px; max-width: 38ch; line-height: 1.65; color: var(--gray-300);">
-          {{ section.settings.about | default: 'Tecnologia e cuidado para cada passo da sua jornada. Próteses, órteses e produtos de mobilidade com qualidade, conforto e confiança.' }}
+          {{ section.settings.about | default: 'Tecnologia e cuidado para cada passo da sua jornada. Tire dúvidas e feche o pedido pelo WhatsApp com um especialista.' }}
         </p>
         <div style="display:flex; gap:12px; margin-top:24px;">
           {%- if section.settings.instagram -%}<a href="{{ section.settings.instagram }}" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
-          {%- if section.settings.whatsapp -%}<a href="https://wa.me/{{ section.settings.whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp' %}</a>{%- endif -%}
+          {%- if section.settings.whatsapp -%}<a href="https://wa.me/{{ section.settings.whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}?text={{ 'Olá! Vim pelo site minhaprotese.com.br e quero ajuda para escolher um produto.' | url_encode }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp' %}</a>{%- endif -%}
         </div>
       </div>
 
@@ -32,7 +32,11 @@
       <div class="site-footer__col">
         <h4>Contato</h4>
         <ul>
-          <li>{{ section.settings.phone }}</li>
+          {%- if section.settings.whatsapp != blank -%}
+            <li><a href="https://wa.me/{{ section.settings.whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}?text={{ 'Olá! Vim pelo site minhaprotese.com.br e quero ajuda para escolher um produto.' | url_encode }}" target="_blank" rel="noopener">{{ section.settings.phone }} (WhatsApp)</a></li>
+          {%- else -%}
+            <li>{{ section.settings.phone }}</li>
+          {%- endif -%}
           <li>{{ section.settings.email }}</li>
           <li style="margin-top:12px;">{{ section.settings.address }}</li>
         </ul>

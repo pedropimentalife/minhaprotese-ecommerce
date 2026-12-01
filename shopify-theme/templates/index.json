@@ -59,10 +59,10 @@
     "cta_bar": {
       "type": "cta-bar",
       "settings": {
-        "heading": "Não sabe por onde começar?",
-        "text": "Fale com nossa equipe técnica — atendimento humano de quem entende.",
-        "whatsapp_label": "Falar com especialista",
-        "whatsapp_message": "Olá, gostaria de falar com um especialista da minhaprotese.com.br.",
+        "heading": "Não sabe qual peça serve na sua prótese?",
+        "text": "Mande uma foto ou o modelo da peça que você usa hoje. Um especialista indica as opções compatíveis.",
+        "whatsapp_label": "Falar com um especialista",
+        "whatsapp_message": "Olá! Vim pelo site e não sei qual peça serve na minha prótese. Posso mandar uma foto?",
         "secondary_label": "Ver catálogo",
         "secondary_url": "/collections/all"
       }
@@ -71,25 +71,25 @@
       "type": "featured-collections",
       "settings": {
         "eyebrow": "Categorias",
-        "heading_pre": "Encontre as soluções",
-        "heading_italic": "de mobilidade.",
-        "lead": "Catálogo curado por tipo de produto, com variantes de tamanho, lado e modelo agrupadas em cada item."
+        "heading_pre": "Compre por",
+        "heading_italic": "categoria.",
+        "lead": "Escolha o tipo de peça. Em cada produto você seleciona tamanho, lado e modelo."
       },
       "blocks": {
-        "c1": { "type": "category", "settings": { "collection": "proteses", "title": "Próteses", "subtitle": "Desempenho e liberdade", "fallback_asset": "cat-proteses", "fallback_url": "/collections/proteses" } },
-        "c2": { "type": "category", "settings": { "collection": "orteses", "title": "Órteses", "subtitle": "Suporte e estabilidade", "fallback_asset": "cat-orteses", "fallback_url": "/collections/orteses" } },
-        "c3": { "type": "category", "settings": { "collection": "mobilidade", "title": "Mobilidade", "subtitle": "Mais autonomia no dia a dia", "fallback_asset": "cat-mobilidade", "fallback_url": "/collections/mobilidade" } },
-        "c4": { "type": "category", "settings": { "collection": "acessorios", "title": "Acessórios", "subtitle": "Conforto e praticidade", "fallback_asset": "cat-acessorios", "fallback_url": "/collections/acessorios" } }
+        "c1": { "type": "category", "settings": { "collection": "proteses", "title": "Próteses", "subtitle": "Pés, joelhos, liners e encaixes", "fallback_asset": "cat-proteses", "fallback_url": "/collections/proteses" } },
+        "c2": { "type": "category", "settings": { "collection": "orteses", "title": "Órteses", "subtitle": "Joelheiras, tornozeleiras e órteses AFO", "fallback_asset": "cat-orteses", "fallback_url": "/collections/orteses" } },
+        "c3": { "type": "category", "settings": { "collection": "mobilidade", "title": "Mobilidade", "subtitle": "Cadeiras, andadores e muletas", "fallback_asset": "cat-mobilidade", "fallback_url": "/collections/mobilidade" } },
+        "c4": { "type": "category", "settings": { "collection": "acessorios", "title": "Acessórios", "subtitle": "Meias, capas e cuidados com o coto", "fallback_asset": "cat-acessorios", "fallback_url": "/collections/acessorios" } }
       },
       "block_order": ["c1", "c2", "c3", "c4"]
     },
     "featured": {
       "type": "featured-products",
       "settings": {
-        "eyebrow": "Mais vendidos",
-        "heading_pre": "Em estoque,",
-        "heading_italic": "prontos para envio.",
-        "lead": "Curadoria dos produtos com maior procura.",
+        "eyebrow": "Catálogo",
+        "heading_pre": "Destaques",
+        "heading_italic": "do catálogo.",
+        "lead": "Uma seleção para começar. Para outros modelos, fale com um especialista.",
         "collection": "all",
         "limit": 8,
         "view_all_url": "/collections/all",
@@ -100,30 +100,31 @@
     "pillars": {
       "type": "value-pillars",
       "settings": {
-        "eyebrow": "Por que comprar aqui",
-        "heading_pre": "Compra simples,",
-        "heading_italic": "com a segurança que você merece."
+        "eyebrow": "Como funciona a compra",
+        "heading_pre": "Você só paga",
+        "heading_italic": "depois da conversa."
       },
       "blocks": {
-        "p1": { "type": "pillar", "settings": { "icon": "shield", "title": "Pagamento seguro", "body": "Ambiente 100% protegido. Cartão, Pix ou boleto." } },
-        "p2": { "type": "pillar", "settings": { "icon": "card", "title": "Parcele em 12x", "body": "Condições facilitadas para o seu orçamento." } },
-        "p3": { "type": "pillar", "settings": { "icon": "truck", "title": "Entrega rápida", "body": "Para todo o Brasil, em até 3 dias úteis em SP." } },
-        "p4": { "type": "pillar", "settings": { "icon": "headphones", "title": "Atendimento humano", "body": "Equipe especializada pronta para ajudar você." } }
+        "p1": { "type": "pillar", "settings": { "icon": "bag", "title": "1. Escolha o produto", "body": "Ou mande uma foto da peça que você usa hoje." } },
+        "p2": { "type": "pillar", "settings": { "icon": "whatsapp", "title": "2. Fale com um especialista", "body": "Ele confirma compatibilidade, prazo e frete pelo WhatsApp." } },
+        "p3": { "type": "pillar", "settings": { "icon": "truck", "title": "3. Pague e acompanhe", "body": "Você recebe o link de pagamento e, depois, o código de rastreio." } }
       },
-      "block_order": ["p1", "p2", "p3", "p4"]
+      "block_order": ["p1", "p2", "p3"]
     },
     "package": {
       "type": "package-highlight",
+      "settings": {
+        "heading_pre": "Chega protegido",
+        "heading_accent": "e com nota fiscal.",
+        "text": "Cada pedido sai em embalagem reforçada, e o código de rastreio chega pelo WhatsApp."
+      },
       "blocks": {
         "f1": { "type": "feature", "settings": { "icon": "package", "text": "Embalagem reforçada" } },
         "f2": { "type": "feature", "settings": { "icon": "receipt", "text": "Nota fiscal incluída" } },
-        "f3": { "type": "feature", "settings": { "icon": "truck", "text": "Rastreio em tempo real" } }
+        "f3": { "type": "feature", "settings": { "icon": "truck", "text": "Código de rastreio pelo WhatsApp" } }
       },
       "block_order": ["f1", "f2", "f3"]
-    },
-    "testimonial": {
-      "type": "testimonial"
     }
   },
-  "order": ["carousel", "cta_bar", "categories", "featured", "pillars", "package", "testimonial"]
+  "order": ["carousel", "cta_bar", "categories", "featured", "pillars", "package"]
 }

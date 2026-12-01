@@ -9,7 +9,7 @@
       "subtext": "404 — esta página não existe ou foi movida."
     },
     "search": {
-      "placeholder": "Buscar componente, marca ou SKU",
+      "placeholder": "Buscar por produto, marca ou código",
       "submit": "Buscar"
     }
   },
@@ -26,8 +26,8 @@
   },
   "cart": {
     "general": {
-      "title": "Seu carrinho",
-      "empty": "Seu carrinho está vazio",
+      "title": "Seu pedido",
+      "empty": "Seu pedido está vazio",
       "subtotal": "Subtotal",
       "total": "Total",
       "checkout": "Finalizar compra"

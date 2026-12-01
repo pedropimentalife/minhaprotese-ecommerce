@@ -1,13 +1,27 @@
+{%- assign whatsapp_clean = settings.whatsapp_number | default: '+5511971707515' | replace: '+', '' | replace: ' ', '' | replace: '-', '' | replace: '(', '' | replace: ')', '' -%}
+{%- comment -%} Mensagem do pedido já codificada para o link (%0A = quebra de linha). {%- endcomment -%}
+{%- capture wa_text -%}
+  {{- 'Olá! Quero fechar este pedido feito no site:' | url_encode -}}%0A%0A
+  {%- for item in cart.items -%}
+    {%- capture line -%}{{ item.quantity }}x {{ item.product.title }}{% if item.variant.title != 'Default Title' %} ({{ item.variant.title }}){% endif %}{%- endcapture -%}
+    {%- capture line2 -%}{% if item.variant.sku != blank %}Código {{ item.variant.sku }} · {% endif %}{{ item.final_line_price | money | strip_html }}{%- endcapture -%}
+    {{- line | url_encode -}}%0A{{- line2 | url_encode -}}%0A%0A
+  {%- endfor -%}
+  {%- capture total_line -%}*Total sem frete: {{ cart.total_price | money | strip_html }}*{%- endcapture -%}
+  {{- total_line | url_encode -}}%0A%0A{{- 'Meu CEP para o frete é: ' | url_encode -}}
+{%- endcapture -%}
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Pedido</span>
-      <h1>Seu <span class="em-italic">carrinho.</span></h1>
+      <span class="eyebrow">Carrinho</span>
+      <h1>Seu <span class="em-italic">pedido.</span></h1>
     </div>
-
     {%- if cart.item_count == 0 -%}
-      <p class="lead">Seu carrinho está vazio.</p>
-      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary btn--lg">Ver catálogo</a>
+      <p class="lead">Seu pedido está vazio. Escolha os produtos no catálogo ou peça ajuda a um especialista.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 24px;">
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary btn--lg">Ver catálogo</a>
+        <a href="https://wa.me/{{ whatsapp_clean }}?text={{ 'Olá! Vim pelo site minhaprotese.com.br e quero ajuda para escolher um produto.' | url_encode }}" class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp', size: 18 %} Falar com um especialista</a>
+      </div>
     {%- else -%}
       <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap: 48px;">
         <form action="{{ routes.cart_url }}" method="post" novalidate>
@@ -18,7 +32,7 @@
               </div>
               <div>
                 <p style="margin:0; font-weight:600; color: var(--warm-ink);">{{ item.product.title }}</p>
-                <span class="meta">SKU {{ item.variant.sku }}</span>
+                <span class="meta">Código {{ item.variant.sku }}</span>
                 {%- if item.variant.title != 'Default Title' -%}
                   <span class="meta" style="display:block;">{{ item.variant.title }}</span>
                 {%- endif -%}
@@ -44,16 +58,17 @@
             </div>
           {%- endif -%}
           <div class="cart-summary__row" style="border-top: 1px solid var(--brand-slate-200); padding-top: 14px;">
-            <strong class="cart-summary__total">Total</strong>
+            <strong class="cart-summary__total">Total sem frete</strong>
             <strong class="cart-summary__total">{{ cart.total_price | money }}</strong>
           </div>
-          <p class="meta" style="margin: 12px 0 24px;">Frete e impostos calculados no checkout.</p>
-          <form action="{{ routes.cart_url }}" method="post" novalidate>
-            <button type="submit" name="checkout" class="btn btn--primary btn--block btn--lg">Finalizar compra</button>
-          </form>
-          <a href="https://wa.me/{{ settings.whatsapp_number | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}" class="btn btn--whatsapp btn--block" style="margin-top:12px;" target="_blank" rel="noopener">
-            {% render 'icon', name: 'whatsapp', size: 18 %} Comprar pelo WhatsApp
+          <p class="meta" style="margin: 12px 0 24px;">Frete calculado pelo seu CEP.</p>
+          <a href="https://wa.me/{{ whatsapp_clean }}?text={{ wa_text | strip }}" class="btn btn--whatsapp btn--block btn--lg" target="_blank" rel="noopener">
+            {% render 'icon', name: 'whatsapp', size: 18 %} Fechar pedido pelo WhatsApp
           </a>
+          <p class="meta" style="margin: 12px 0 16px; text-align: center;">Você não paga nada agora. Um especialista confirma o estoque e o frete e envia o link de pagamento.</p>
+          <form action="{{ routes.cart_url }}" method="post" novalidate>
+            <button type="submit" name="checkout" class="btn btn--secondary btn--block">Finalizar compra no site</button>
+          </form>
         </aside>
       </div>
     {%- endif -%}

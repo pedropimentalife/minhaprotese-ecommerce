@@ -66,7 +66,6 @@
         <a href="{{ routes.collections_url }}/mobilidade">Mobilidade</a>
         <a href="{{ routes.collections_url }}/acessorios">Acessórios</a>
         <a href="{{ routes.collections_url }}/vendors">Marcas</a>
-        <a href="{{ routes.collections_url }}/ofertas" class="is-orange">Ofertas</a>
       {%- endif -%}
     </div>
   </nav>
@@ -80,7 +79,6 @@
         <a href="{{ routes.collections_url }}/orteses">Órteses</a>
         <a href="{{ routes.collections_url }}/mobilidade">Mobilidade</a>
         <a href="{{ routes.collections_url }}/acessorios">Acessórios</a>
-        <a href="{{ routes.collections_url }}/ofertas">Ofertas</a>
       {%- endfor -%}
     </nav>
   </div>
@@ -104,17 +102,19 @@
           { "value": "shield", "label": "Escudo" },
           { "value": "headphones", "label": "Atendimento" },
           { "value": "truck", "label": "Caminhão" },
-          { "value": "card", "label": "Cartão" }
+          { "value": "card", "label": "Cartão" },
+          { "value": "whatsapp", "label": "WhatsApp" },
+          { "value": "receipt", "label": "Nota fiscal" }
         ] },
-        { "type": "text", "id": "text", "label": "Texto", "default": "Compra segura" }
+        { "type": "text", "id": "text", "label": "Texto", "default": "Compre pelo WhatsApp com um especialista" }
       ]
     }
   ],
   "default": {
     "blocks": [
-      { "type": "trust_item", "settings": { "icon": "shield", "text": "Compra segura" } },
-      { "type": "trust_item", "settings": { "icon": "headphones", "text": "Atendimento especializado" } },
-      { "type": "trust_item", "settings": { "icon": "truck", "text": "Entrega para todo o Brasil" } }
+      { "type": "trust_item", "settings": { "icon": "whatsapp", "text": "Compre pelo WhatsApp com um especialista" } },
+      { "type": "trust_item", "settings": { "icon": "truck", "text": "Entrega para todo o Brasil" } },
+      { "type": "trust_item", "settings": { "icon": "receipt", "text": "Nota fiscal em todos os pedidos" } }
     ]
   }
 }

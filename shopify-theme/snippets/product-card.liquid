@@ -14,7 +14,7 @@
     {%- if product.featured_image -%}
       {{ product.featured_image | image_url: width: 480 | image_tag: alt: product.featured_image.alt | default: product.title, loading: 'lazy', widths: '240, 360, 480', sizes: '(max-width: 720px) 50vw, 25vw' }}
     {%- else -%}
-      <span class="meta" style="opacity:0.5; font-size: 11px;">sem foto</span>
+      <span class="meta" style="opacity:0.7; font-size: 11px;">fotos pelo WhatsApp</span>
     {%- endif -%}
   </div>
   <div class="product-card__body">

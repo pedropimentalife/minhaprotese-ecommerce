@@ -1,3 +1,5 @@
+{%- comment -%} Só aparece com depoimento real preenchido no editor de tema. {%- endcomment -%}
+{%- if section.settings.quote != blank -%}
 <section class="section section--dark" aria-labelledby="testimonial-heading-{{ section.id }}">
   <div class="container" style="max-width: 880px; text-align: center;">
     <span class="eyebrow eyebrow--on-dark">{{ section.settings.eyebrow }}</span>
@@ -9,15 +11,16 @@
     </p>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Depoimento",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Quem compra aqui" },
-    { "type": "textarea", "id": "quote", "label": "Frase", "default": "Cheguei perdido, sem saber por onde começar. A equipe me explicou cada componente, escolheu o ideal para o meu pai e ainda acompanhou a entrega." },
-    { "type": "text", "id": "author", "label": "Autor", "default": "Renato S." },
-    { "type": "text", "id": "role", "label": "Cargo / cidade", "default": "Filho de paciente · São Paulo" }
+    { "type": "textarea", "id": "quote", "label": "Frase", "info": "Use só depoimento real, com autorização de quem escreveu." },
+    { "type": "text", "id": "author", "label": "Autor" },
+    { "type": "text", "id": "role", "label": "Cargo / cidade" }
   ],
   "presets": [{ "name": "Depoimento" }]
 }

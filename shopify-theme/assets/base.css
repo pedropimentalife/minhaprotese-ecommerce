@@ -1483,3 +1483,19 @@ p  { margin: 0; }
 @media (max-width: 400px) {
   .site-header__account { display: none; }
 }
+
+/* Texto de apoio abaixo dos botões do produto e fim das listagens */
+.product-info__reassure {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 12px 0 0;
+}
+.listing-help {
+  margin-top: 40px;
+  padding: 20px 24px;
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--text-secondary);
+}
