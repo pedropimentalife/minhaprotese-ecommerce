@@ -213,6 +213,9 @@ p  { margin: 0; }
   .trustbar__inner { gap: 16px; font-size: 11px; }
   .trustbar__item:nth-child(3) { display: none; }
 }
+@media (max-width: 480px) {
+  .trustbar__item:nth-child(2) { display: none; }
+}
 
 /* ===== Header ===== */
 
@@ -543,6 +546,69 @@ p  { margin: 0; }
   .trust-strip__item strong { font-size: 13px; }
 }
 
+/* ===== Como funciona a compra ===== */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.steps li {
+  counter-increment: step;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue-700);
+  color: #FFFFFF;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.steps strong {
+  display: block;
+  color: var(--navy-900);
+  font-family: var(--font-title);
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+@media (max-width: 720px) {
+  .steps { grid-template-columns: 1fr; gap: 12px; }
+  .steps li { padding: 18px; }
+}
+
+/* Texto de apoio abaixo dos botões do produto e fim das listagens */
+.product-info__reassure {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 12px 0 0;
+}
+.listing-help {
+  margin-top: 40px;
+  padding: 20px 24px;
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
 /* ===== Faixa de ajuda ===== */
 
 .help-band { background: var(--navy-900); color: #CBD0DA; }
@@ -775,11 +841,13 @@ p  { margin: 0; }
   margin-top: auto;
   padding-top: 10px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: 8px;
 }
 .product-card__add {
+  margin-left: auto;
   position: relative;
   z-index: 2;
   width: 40px;
@@ -1116,7 +1184,8 @@ p  { margin: 0; }
   position: sticky;
   top: 140px;
 }
-.cart-summary__row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+.cart-summary__row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; font-size: 15px; }
+.cart-summary__row span:last-child { text-align: right; }
 .cart-summary__total {
   font-family: var(--font-title);
   font-size: 22px;
@@ -1292,3 +1361,17 @@ p  { margin: 0; }
   z-index: 100;
 }
 .skip-link:focus { top: 0; }
+
+#como-comprar { scroll-margin-top: 130px; }
+
+/* Carrinho: uma coluna no celular (antes ficava em duas e estourava a tela) */
+.cart-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
+@media (max-width: 920px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 720px) {
+  .cart-line { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; }
+  .cart-line__image { width: 64px; height: 64px; }
+  .cart-line > :last-child { grid-column: 2 / -1; text-align: left !important; display: flex; justify-content: space-between; align-items: baseline; }
+  .cart-summary__total { font-size: 19px; }
+}
