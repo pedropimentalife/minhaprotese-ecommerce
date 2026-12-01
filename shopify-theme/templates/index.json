@@ -1,65 +1,130 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
-      "settings": {
-        "eyebrow": "Componentes para prótese e órtese",
-        "heading_pre": "Pra você caminhar",
-        "heading_italic": "no seu ritmo",
-        "heading_post": "",
-        "lead": "Encaixes, joelhos, pés, soquetes, liners e acessórios das principais marcas — com curadoria técnica e atendimento que entende do que você precisa.",
-        "cta1_label": "Ver catálogo",
-        "cta1_url": "/collections/all",
-        "cta2_label": "Falar no WhatsApp",
-        "cta2_url": "https://wa.me/5511000000000"
-      },
+    "carousel": {
+      "type": "hero-carousel",
+      "settings": { "interval": 6 },
       "blocks": {
-        "stat-1": { "type": "stat", "settings": { "number": "+1.200", "label": "SKUs em catálogo" } },
-        "stat-2": { "type": "stat", "settings": { "number": "9 marcas", "label": "Fornecedores curados" } },
-        "stat-3": { "type": "stat", "settings": { "number": "3 dias", "label": "Entrega média SP" } }
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "banner-proteses-orteses",
+            "image_alt": "Próteses e Órteses — tecnologia e conforto para cada etapa",
+            "link": "/collections/proteses",
+            "title_pre": "Próteses",
+            "title_post": "e Órteses",
+            "subtitle": "Tecnologia e conforto para cada etapa.",
+            "cta_label": "Explorar categoria",
+            "cta_style": "primary",
+            "p1_icon": "shield-plain", "p1_title": "Tecnologia", "p1_sub": "que transforma",
+            "p2_icon": "user", "p2_title": "Conforto", "p2_sub": "que acompanha",
+            "p3_icon": "badge", "p3_title": "Qualidade", "p3_sub": "que você confia"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "banner-mobilidade",
+            "image_alt": "Mobilidade, autonomia e possibilidades",
+            "link": "/collections/mobilidade",
+            "title_pre": "Mobilidade, autonomia",
+            "title_post": "e possibilidades",
+            "title_dot": true,
+            "subtitle": "A sua loja online de próteses, órteses e produtos de mobilidade.",
+            "cta_label": "Conheça as categorias",
+            "cta_style": "orange",
+            "cta_cart_icon": true,
+            "p1_icon": "shield-plain", "p1_title": "Compra segura", "p1_sub": "Ambiente 100% protegido",
+            "p2_icon": "truck", "p2_title": "Entrega para todo Brasil", "p2_sub": "Rapidez e rastreio",
+            "p3_icon": "badge", "p3_title": "Produtos de qualidade", "p3_sub": "Conforto e confiança",
+            "p4_icon": "headphones", "p4_title": "Atendimento especializado", "p4_sub": "Antes, durante e depois"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "banner-tecnologia",
+            "image_alt": "Tecnologia e cuidado para cada passo da sua jornada",
+            "link": "/collections/all",
+            "title_pre": "Tecnologia e cuidado para",
+            "title_accent": "cada passo",
+            "title_post": "da sua jornada.",
+            "subtitle": "Próteses, órteses e produtos de mobilidade com qualidade, conforto e confiança.",
+            "cta_label": "Ver produtos",
+            "cta_style": "primary"
+          }
+        }
       },
-      "block_order": ["stat-1", "stat-2", "stat-3"]
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "cta_bar": {
+      "type": "cta-bar",
+      "settings": {
+        "heading": "Não sabe qual peça serve na sua prótese?",
+        "text": "Mande uma foto ou o modelo da peça que você usa hoje. Um especialista indica as opções compatíveis.",
+        "whatsapp_label": "Falar com um especialista",
+        "whatsapp_message": "Olá! Vim pelo site e não sei qual peça serve na minha prótese. Posso mandar uma foto?",
+        "secondary_label": "Ver catálogo",
+        "secondary_url": "/collections/all"
+      }
     },
     "categories": {
       "type": "featured-collections",
       "settings": {
-        "eyebrow": "Catálogo",
-        "heading_pre": "Encontre o que",
-        "heading_italic": "você precisa.",
-        "lead": "Organizamos o catálogo por tipo de componente, marca e nível de mobilidade — pra você chegar rápido no que importa."
+        "eyebrow": "Categorias",
+        "heading_pre": "Compre por",
+        "heading_italic": "categoria.",
+        "lead": "Escolha o tipo de peça. Em cada produto você seleciona tamanho, lado e modelo."
       },
       "blocks": {
-        "c1": { "type": "category", "settings": { "title": "Pés e tornozelos" } },
-        "c2": { "type": "category", "settings": { "title": "Joelhos" } },
-        "c3": { "type": "category", "settings": { "title": "Encaixes e soquetes" } },
-        "c4": { "type": "category", "settings": { "title": "Liners e meias" } },
-        "c5": { "type": "category", "settings": { "title": "Adaptadores" } },
-        "c6": { "type": "category", "settings": { "title": "Membros superiores" } }
+        "c1": { "type": "category", "settings": { "collection": "proteses", "title": "Próteses", "subtitle": "Pés, joelhos, liners e encaixes", "fallback_asset": "cat-proteses", "fallback_url": "/collections/proteses" } },
+        "c2": { "type": "category", "settings": { "collection": "orteses", "title": "Órteses", "subtitle": "Joelheiras, tornozeleiras e órteses AFO", "fallback_asset": "cat-orteses", "fallback_url": "/collections/orteses" } },
+        "c3": { "type": "category", "settings": { "collection": "mobilidade", "title": "Mobilidade", "subtitle": "Cadeiras, andadores e muletas", "fallback_asset": "cat-mobilidade", "fallback_url": "/collections/mobilidade" } },
+        "c4": { "type": "category", "settings": { "collection": "acessorios", "title": "Acessórios", "subtitle": "Meias, capas e cuidados com o coto", "fallback_asset": "cat-acessorios", "fallback_url": "/collections/acessorios" } }
       },
-      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6"]
+      "block_order": ["c1", "c2", "c3", "c4"]
     },
     "featured": {
       "type": "featured-products",
       "settings": {
-        "eyebrow": "Mais procurados",
-        "heading_pre": "Os componentes que",
-        "heading_italic": "saem mais.",
-        "lead": "Curadoria semanal dos produtos com maior demanda dos nossos clientes.",
+        "eyebrow": "Catálogo",
+        "heading_pre": "Destaques",
+        "heading_italic": "do catálogo.",
+        "lead": "Uma seleção para começar. Para outros modelos, fale com um especialista.",
+        "collection": "all",
         "limit": 8,
-        "view_all_url": "/collections/all"
+        "view_all_url": "/collections/all",
+        "view_all_label": "Ver todos os produtos",
+        "soft_bg": true
       }
     },
     "pillars": {
       "type": "value-pillars",
       "settings": {
-        "eyebrow": "Por que comprar aqui",
-        "heading_pre": "Mais que um catálogo —",
-        "heading_italic": "uma escolha bem feita."
-      }
+        "eyebrow": "Como funciona a compra",
+        "heading_pre": "Você só paga",
+        "heading_italic": "depois da conversa."
+      },
+      "blocks": {
+        "p1": { "type": "pillar", "settings": { "icon": "bag", "title": "1. Escolha o produto", "body": "Ou mande uma foto da peça que você usa hoje." } },
+        "p2": { "type": "pillar", "settings": { "icon": "whatsapp", "title": "2. Fale com um especialista", "body": "Ele confirma compatibilidade, prazo e frete pelo WhatsApp." } },
+        "p3": { "type": "pillar", "settings": { "icon": "truck", "title": "3. Pague e acompanhe", "body": "Você recebe o link de pagamento e, depois, o código de rastreio." } }
+      },
+      "block_order": ["p1", "p2", "p3"]
     },
-    "testimonial": {
-      "type": "testimonial"
+    "package": {
+      "type": "package-highlight",
+      "settings": {
+        "heading_pre": "Chega protegido",
+        "heading_accent": "e com nota fiscal.",
+        "text": "Cada pedido sai em embalagem reforçada, e o código de rastreio chega pelo WhatsApp."
+      },
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "package", "text": "Embalagem reforçada" } },
+        "f2": { "type": "feature", "settings": { "icon": "receipt", "text": "Nota fiscal incluída" } },
+        "f3": { "type": "feature", "settings": { "icon": "truck", "text": "Código de rastreio pelo WhatsApp" } }
+      },
+      "block_order": ["f1", "f2", "f3"]
     }
   },
-  "order": ["hero", "categories", "featured", "pillars", "testimonial"]
+  "order": ["carousel", "cta_bar", "categories", "featured", "pillars", "package"]
 }

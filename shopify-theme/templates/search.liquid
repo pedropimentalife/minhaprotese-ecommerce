@@ -7,7 +7,7 @@
 
     <form action="{{ routes.search_url }}" method="get" style="max-width: 600px; margin-bottom: 48px;">
       <div style="display:flex; gap:8px;">
-        <input class="input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Buscar componente, marca ou SKU…">
+        <input class="input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Buscar por produto, marca ou código…">
         <button class="btn btn--primary" type="submit">Buscar</button>
       </div>
     </form>
@@ -19,7 +19,11 @@
             {% render 'product-card', product: item %}
           {%- endif -%}
         {%- else -%}
-          <p class="lead">Nenhum resultado. Tente outra palavra — ou nos chame no WhatsApp que ajudamos.</p>
+          <div style="grid-column: 1 / -1;">
+            {%- capture wa_busca -%}Olá! Procurei por "{{ search.terms }}" no site e não encontrei. Vocês têm?{%- endcapture -%}
+            <p class="lead">Não encontramos "{{ search.terms | escape }}" no site. Nem tudo o que vendemos está publicado: mande o nome ou o código da peça e a equipe verifica para você.</p>
+            <a href="https://wa.me/{{ settings.whatsapp_number | default: '+5511971707515' | replace: '+', '' | replace: ' ', '' | replace: '-', '' | replace: '(', '' | replace: ')', '' }}?text={{ wa_busca | url_encode }}" class="btn btn--whatsapp" style="margin-top: 16px;" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp', size: 18 %} Perguntar no WhatsApp</a>
+          </div>
         {%- endfor -%}
       </div>
     {%- endif -%}

@@ -1,23 +1,36 @@
-<section class="section section--cream" aria-labelledby="featured-collections-heading">
+{%- comment -%}
+  Grade de categorias v2 — cartão com ilustração, subtítulo, contagem e seta.
+  Portado de docs/app/app.js (seção CATEGORIAS de renderHome).
+{%- endcomment -%}
+<section class="section{% if section.settings.soft_bg %} section--soft{% endif %}" aria-labelledby="featured-collections-heading-{{ section.id }}">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
-      <h2 id="featured-collections-heading">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 id="featured-collections-heading-{{ section.id }}">
         {{ section.settings.heading_pre }}
         <span class="em-italic">{{ section.settings.heading_italic }}</span>
       </h2>
-      <p class="lead">{{ section.settings.lead }}</p>
+      {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead }}</p>{%- endif -%}
     </div>
 
     <div class="categories">
       {%- for block in section.blocks -%}
-        {%- assign coll = collections[block.settings.collection] -%}
-        <a href="{{ coll.url | default: block.settings.collection.url }}" class="category-card" {{ block.shopify_attributes }}>
+        {%- assign coll = block.settings.collection -%}
+        {%- assign title = block.settings.title | default: coll.title -%}
+        <a href="{{ coll.url | default: block.settings.fallback_url | default: '/collections/all' }}" class="category-card" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
-            <img src="{{ block.settings.image | image_url: width: 300 }}" alt="{{ block.settings.title }}" loading="lazy" style="position:absolute; top:16px; right:16px; max-width: 120px; opacity: 0.85;">
+            {{ block.settings.image | image_url: width: 220 | image_tag: class: 'category-card__illustration', alt: '', loading: 'lazy' }}
+          {%- elsif block.settings.fallback_asset != 'none' -%}
+            <img src="{{ block.settings.fallback_asset | append: '.png' | asset_url }}" alt="" class="category-card__illustration" width="84" height="110" loading="lazy">
           {%- endif -%}
-          <h3 class="category-card__title">{{ block.settings.title | default: coll.title }}</h3>
-          <span class="category-card__count">{{ coll.products_count | default: '—' }} produtos</span>
+          <div class="category-card__body">
+            <h3 class="category-card__title">{{ title }}</h3>
+            {%- if block.settings.subtitle != blank -%}<span class="category-card__subtitle">{{ block.settings.subtitle }}</span>{%- endif -%}
+            {%- if coll != blank and coll.products_count > 0 -%}
+              <span class="category-card__count">{{ coll.products_count }} produtos</span>
+            {%- endif -%}
+          </div>
+          <span class="category-card__arrow">{% render 'icon', name: 'arrow-right', size: 16 %}</span>
         </a>
       {%- endfor -%}
     </div>
@@ -28,32 +41,43 @@
 {
   "name": "Categorias em destaque",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Catálogo" },
-    { "type": "text", "id": "heading_pre", "label": "Título — parte 1", "default": "Encontre o que" },
-    { "type": "text", "id": "heading_italic", "label": "Título — itálico", "default": "você precisa." },
-    { "type": "textarea", "id": "lead", "label": "Lead", "default": "Categorias organizadas por tipo de componente, fornecedor e nível de mobilidade." }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Categorias" },
+    { "type": "text", "id": "heading_pre", "label": "Título — parte 1", "default": "Compre por" },
+    { "type": "text", "id": "heading_italic", "label": "Título — destaque azul", "default": "categoria." },
+    { "type": "textarea", "id": "lead", "label": "Lead", "default": "Escolha o tipo de peça. Em cada produto você seleciona tamanho, lado e modelo." },
+    { "type": "checkbox", "id": "soft_bg", "label": "Fundo cinza claro", "default": false }
   ],
   "blocks": [
     {
       "type": "category",
       "name": "Categoria",
+      "limit": 8,
       "settings": [
         { "type": "collection", "id": "collection", "label": "Coleção" },
-        { "type": "text", "id": "title", "label": "Título (opcional)" },
-        { "type": "image_picker", "id": "image", "label": "Imagem" }
+        { "type": "text", "id": "title", "label": "Título (se vazio, usa o nome da coleção)" },
+        { "type": "text", "id": "subtitle", "label": "Subtítulo" },
+        { "type": "image_picker", "id": "image", "label": "Ilustração" },
+        { "type": "select", "id": "fallback_asset", "label": "Ilustração padrão do tema (se nenhuma imagem for enviada)", "default": "none", "options": [
+          { "value": "none", "label": "Nenhuma" },
+          { "value": "cat-proteses", "label": "Próteses" },
+          { "value": "cat-orteses", "label": "Órteses" },
+          { "value": "cat-mobilidade", "label": "Mobilidade" },
+          { "value": "cat-acessorios", "label": "Acessórios" }
+        ] },
+        { "type": "url", "id": "fallback_url", "label": "Link (se nenhuma coleção for escolhida)" }
       ]
     }
   ],
-  "default": {
-    "blocks": [
-      { "type": "category", "settings": { "title": "Pés e tornozelos" } },
-      { "type": "category", "settings": { "title": "Joelhos" } },
-      { "type": "category", "settings": { "title": "Encaixes e soquetes" } },
-      { "type": "category", "settings": { "title": "Liners e meias" } },
-      { "type": "category", "settings": { "title": "Adaptadores" } },
-      { "type": "category", "settings": { "title": "Componentes superiores" } }
-    ]
-  },
-  "presets": [{ "name": "Categorias em destaque" }]
+  "presets": [
+    {
+      "name": "Categorias em destaque",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Próteses", "subtitle": "Desempenho e liberdade", "fallback_asset": "cat-proteses" } },
+        { "type": "category", "settings": { "title": "Órteses", "subtitle": "Suporte e estabilidade", "fallback_asset": "cat-orteses" } },
+        { "type": "category", "settings": { "title": "Mobilidade", "subtitle": "Mais autonomia no dia a dia", "fallback_asset": "cat-mobilidade" } },
+        { "type": "category", "settings": { "title": "Acessórios", "subtitle": "Conforto e praticidade", "fallback_asset": "cat-acessorios" } }
+      ]
+    }
+  ]
 }
 {% endschema %}

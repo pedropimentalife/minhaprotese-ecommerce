@@ -2,13 +2,17 @@
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__col">
-        {% render 'logo-inline', variant: 'on-dark' %}
-        <p class="meta" style="margin-top: 24px; max-width: 38ch;">
-          {{ section.settings.about | default: 'Componentes de prótese e órtese com curadoria técnica. Atendimento consultivo de quem entende do assunto.' }}
+        {%- if section.settings.logo_on_dark != blank -%}
+          {{ section.settings.logo_on_dark | image_url: width: 400 | image_tag: alt: shop.name, class: 'site-footer__logo-img', loading: 'lazy', style: 'height: 48px; width: auto;' }}
+        {%- else -%}
+          <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" class="site-footer__logo" width="206" height="48" loading="lazy">
+        {%- endif -%}
+        <p class="meta" style="margin-top: 20px; max-width: 38ch; line-height: 1.65; color: var(--gray-300);">
+          {{ section.settings.about | default: 'Tecnologia e cuidado para cada passo da sua jornada. Tire dúvidas e feche o pedido pelo WhatsApp com um especialista.' }}
         </p>
         <div style="display:flex; gap:12px; margin-top:24px;">
           {%- if section.settings.instagram -%}<a href="{{ section.settings.instagram }}" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
-          {%- if section.settings.whatsapp -%}<a href="https://wa.me/{{ section.settings.whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp' %}</a>{%- endif -%}
+          {%- if section.settings.whatsapp -%}<a href="https://wa.me/{{ section.settings.whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}?text={{ 'Olá! Vim pelo site minhaprotese.com.br e quero ajuda para escolher um produto.' | url_encode }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp' %}</a>{%- endif -%}
         </div>
       </div>
 
@@ -28,15 +32,19 @@
       <div class="site-footer__col">
         <h4>Contato</h4>
         <ul>
-          <li class="meta">{{ section.settings.phone }}</li>
-          <li class="meta">{{ section.settings.email }}</li>
-          <li class="meta" style="margin-top:12px;">{{ section.settings.address }}</li>
+          {%- if section.settings.whatsapp != blank -%}
+            <li><a href="https://wa.me/{{ section.settings.whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}?text={{ 'Olá! Vim pelo site minhaprotese.com.br e quero ajuda para escolher um produto.' | url_encode }}" target="_blank" rel="noopener">{{ section.settings.phone }} (WhatsApp)</a></li>
+          {%- else -%}
+            <li>{{ section.settings.phone }}</li>
+          {%- endif -%}
+          <li>{{ section.settings.email }}</li>
+          <li style="margin-top:12px;">{{ section.settings.address }}</li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <span>© {{ 'now' | date: '%Y' }} minha prótese · CNPJ {{ section.settings.cnpj }}</span>
+      <span>© {{ 'now' | date: '%Y' }} minhaprotese.com.br{% if section.settings.cnpj != blank %} · CNPJ {{ section.settings.cnpj }}{% endif %} · {{ section.settings.tagline }}</span>
       <span>
         <a href="/policies/privacy-policy">Privacidade</a> ·
         <a href="/policies/terms-of-service">Termos</a> ·
@@ -50,13 +58,15 @@
 {
   "name": "Rodapé",
   "settings": [
+    { "type": "image_picker", "id": "logo_on_dark", "label": "Logo para fundo escuro", "info": "Se vazio, usa o logo v2 do tema em branco." },
     { "type": "textarea", "id": "about", "label": "Descrição curta" },
-    { "type": "text", "id": "phone", "label": "Telefone", "default": "+55 11 0000-0000" },
+    { "type": "text", "id": "tagline", "label": "Assinatura", "default": "MOBILIDADE. AUTONOMIA. POSSIBILIDADES." },
+    { "type": "text", "id": "phone", "label": "Telefone", "default": "+55 11 97170-7515" },
     { "type": "text", "id": "email", "label": "E-mail", "default": "contato@minhaprotese.com.br" },
-    { "type": "textarea", "id": "address", "label": "Endereço" },
-    { "type": "text", "id": "cnpj", "label": "CNPJ" },
+    { "type": "textarea", "id": "address", "label": "Endereço", "default": "Av. Aruanã, 280, sala 7 · Barueri · SP · CEP 06460-010" },
+    { "type": "text", "id": "cnpj", "label": "CNPJ", "default": "39.644.980/0001-09" },
     { "type": "url", "id": "instagram", "label": "Instagram" },
-    { "type": "text", "id": "whatsapp", "label": "WhatsApp (com DDI)", "default": "+5511000000000" }
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp (com DDI)", "default": "+5511971707515" }
   ],
   "blocks": [
     {

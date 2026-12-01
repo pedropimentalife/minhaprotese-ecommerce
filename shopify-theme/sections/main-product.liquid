@@ -1,3 +1,18 @@
+{%- assign whatsapp_clean = settings.whatsapp_number | default: '+5511971707515' | replace: '+', '' | replace: ' ', '' | replace: '-', '' | replace: '(', '' | replace: ')', '' -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign product_link = shop.url | append: product.url -%}
+{%- assign sob_consulta = false -%}
+{%- if current_variant.price == 0 -%}{%- assign sob_consulta = true -%}{%- endif -%}
+{%- comment -%} Mensagem pronta: o vendedor já recebe produto, código, preço e link. {%- endcomment -%}
+{%- capture wa_msg -%}
+  {%- if sob_consulta -%}
+    Olá! Quero um orçamento do {{ product.title }}{% if current_variant.sku != blank %} (código {{ current_variant.sku }}){% endif %}. {{ product_link }}
+  {%- elsif product.has_only_default_variant -%}
+    Olá! Vi no site o {{ product.title }}{% if current_variant.sku != blank %} (código {{ current_variant.sku }}){% endif %}, por {{ current_variant.price | money | strip_html }}. Quero confirmar se serve para o meu caso e qual é o prazo de entrega. {{ product_link }}
+  {%- else -%}
+    Olá! Vi no site o {{ product.title }}. Quero confirmar qual opção serve para o meu caso, o preço e o prazo de entrega. {{ product_link }}
+  {%- endif -%}
+{%- endcapture -%}
 <div class="container">
   <div class="product-page">
     <div class="product-gallery">
@@ -23,15 +38,22 @@
       {%- endif -%}
       <h1 class="product-info__title">{{ product.title }}</h1>
       {%- if product.selected_or_first_available_variant.sku != blank -%}
-        <span class="product-info__sku">SKU {{ product.selected_or_first_available_variant.sku }}</span>
+        <span class="product-info__sku">Código {{ product.selected_or_first_available_variant.sku }}</span>
       {%- endif -%}
 
-      <div class="product-info__price-wrap">
-        <span class="product-info__price" data-product-price>{{ product.selected_or_first_available_variant.price | money }}</span>
-        {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
-          <span class="product-info__price-compare">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
-        {%- endif -%}
-      </div>
+      {%- if sob_consulta -%}
+        <div style="margin: 28px 0 24px; padding: 20px; background: var(--bg-soft); border-radius: var(--radius-md); border-left: 3px solid var(--blue-700);">
+          <strong style="color: var(--navy-900); display: block; margin-bottom: 4px;">Preço sob consulta</strong>
+          <span style="font-size: 14px; color: var(--text-secondary);">Peça o orçamento pelo WhatsApp e receba a resposta em até 1 dia útil.</span>
+        </div>
+      {%- else -%}
+        <div class="product-info__price-wrap">
+          <span class="product-info__price" data-product-price>{{ product.selected_or_first_available_variant.price | money }}</span>
+          {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
+            <span class="product-info__price-compare">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
 
       <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" data-product-form>
         {%- if product.has_only_default_variant == false -%}
@@ -49,21 +71,30 @@
 
         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-variant-id>
 
-        <div class="product-info__actions">
-          <div class="product-info__qty">
-            <button type="button" data-qty-minus aria-label="Diminuir">−</button>
-            <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantidade">
-            <button type="button" data-qty-plus aria-label="Aumentar">+</button>
+        <a href="https://wa.me/{{ whatsapp_clean }}?text={{ wa_msg | strip | url_encode }}" class="btn btn--whatsapp btn--block btn--lg" target="_blank" rel="noopener" style="margin-bottom: 12px;">
+          {% render 'icon', name: 'whatsapp', size: 18 %} {% if sob_consulta %}Pedir orçamento pelo WhatsApp{% else %}Comprar pelo WhatsApp{% endif %}
+        </a>
+        {%- unless sob_consulta -%}
+          <div class="product-info__actions">
+            <div class="product-info__qty">
+              <button type="button" data-qty-minus aria-label="Diminuir">−</button>
+              <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantidade">
+              <button type="button" data-qty-plus aria-label="Aumentar">+</button>
+            </div>
+            <button type="submit" class="btn btn--secondary btn--lg" data-add-to-cart>
+              {% if product.available %}Adicionar ao carrinho{% else %}Indisponível{% endif %}
+            </button>
           </div>
-          <button type="submit" class="btn btn--primary btn--lg" data-add-to-cart>
-            {% if product.available %}Adicionar ao carrinho{% else %}Indisponível{% endif %}
-          </button>
-        </div>
+        {%- endunless -%}
       </form>
-
-      <a href="https://wa.me/{{ settings.whatsapp_number | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}?text={{ 'Olá, tenho dúvida sobre: ' | append: product.title | url_encode }}" class="btn btn--whatsapp btn--block" target="_blank" rel="noopener">
-        {% render 'icon', name: 'whatsapp', size: 18 %} Tirar dúvida sobre este produto
-      </a>
+      <p class="product-info__reassure">
+        {%- if sob_consulta -%}
+          Sem compromisso. Você fala com um especialista e confirma se a peça serve antes de decidir.
+        {%- else -%}
+          Você fala com um especialista, confirma se a peça serve e combina frete e pagamento. Não paga nada agora.
+        {%- endif -%}
+      </p>
+      <p class="product-info__reassure">Na dúvida sobre compatibilidade, confirme com o seu protesista ou com a nossa equipe antes de comprar.</p>
 
       {%- if product.description != blank -%}
         <div class="product-info__description">
@@ -91,14 +122,16 @@
   var form = document.querySelector('[data-product-form]');
   if (!form) return;
   var qtyInput = form.querySelector('input[name="quantity"]');
-  form.querySelector('[data-qty-minus]').addEventListener('click', function () {
-    var v = parseInt(qtyInput.value, 10) || 1;
-    qtyInput.value = Math.max(1, v - 1);
-  });
-  form.querySelector('[data-qty-plus]').addEventListener('click', function () {
-    var v = parseInt(qtyInput.value, 10) || 1;
-    qtyInput.value = v + 1;
-  });
+  if (qtyInput) {
+    form.querySelector('[data-qty-minus]').addEventListener('click', function () {
+      var v = parseInt(qtyInput.value, 10) || 1;
+      qtyInput.value = Math.max(1, v - 1);
+    });
+    form.querySelector('[data-qty-plus]').addEventListener('click', function () {
+      var v = parseInt(qtyInput.value, 10) || 1;
+      qtyInput.value = v + 1;
+    });
+  }
 
   document.querySelectorAll('[data-thumb]').forEach(function (btn) {
     btn.addEventListener('click', function () {

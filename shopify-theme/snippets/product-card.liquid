@@ -1,13 +1,20 @@
 {%- comment -%}
-  Renderiza um cartão de produto.
+  Cartão de produto v2 (docs/app/app.js › productCard).
   Uso: {% render 'product-card', product: product %}
+  Parcelamento: Configurações do tema › Loja › "Parcelas sem juros" (0 desliga).
 {%- endcomment -%}
-<a href="{{ product.url }}" class="product-card" aria-label="{{ product.title }}">
+{%- assign installments = settings.installments_max | default: 0 -%}
+{%- assign min_installment_cents = settings.installments_min_price | default: 100 | times: 100 -%}
+<a href="{{ product.url }}" class="product-card" aria-label="{{ product.title | escape }}">
+  {%- if product.compare_at_price > product.price -%}
+    {%- assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+    <span class="product-card__badge">-{{ off }}%</span>
+  {%- endif -%}
   <div class="product-card__image">
     {%- if product.featured_image -%}
-      {{ product.featured_image | image_url: width: 480 | image_tag: alt: product.title, loading: 'lazy' }}
+      {{ product.featured_image | image_url: width: 480 | image_tag: alt: product.featured_image.alt | default: product.title, loading: 'lazy', widths: '240, 360, 480', sizes: '(max-width: 720px) 50vw, 25vw' }}
     {%- else -%}
-      <span class="meta">Sem imagem</span>
+      <span class="meta" style="opacity:0.7; font-size: 11px;">fotos pelo WhatsApp</span>
     {%- endif -%}
   </div>
   <div class="product-card__body">
@@ -15,14 +22,18 @@
       <span class="product-card__vendor">{{ product.vendor }}</span>
     {%- endif -%}
     <p class="product-card__title">{{ product.title }}</p>
-    {%- if product.selected_or_first_available_variant.sku != blank -%}
-      <span class="product-card__sku">SKU {{ product.selected_or_first_available_variant.sku }}</span>
+    {%- if product.variants.size > 1 -%}
+      <span class="product-card__variants">{{ product.variants.size }} opções</span>
     {%- endif -%}
     <div class="product-card__price">
-      {%- if product.price_varies -%}
-        <span class="product-card__price--from">a partir de</span>{{ product.price_min | money }}
+      {%- if product.price == 0 -%}
+        <span class="product-card__price--no">sob consulta</span>
       {%- else -%}
-        {{ product.price | money }}
+        {%- if product.price_varies -%}<span class="product-card__price-from">a partir de</span>{%- endif -%}
+        {{ product.price_min | money }}
+        {%- if installments > 1 and product.price_min > min_installment_cents -%}
+          <div class="product-card__price-installment">ou {{ installments }}x de {{ product.price_min | divided_by: installments | money }}</div>
+        {%- endif -%}
       {%- endif -%}
     </div>
   </div>

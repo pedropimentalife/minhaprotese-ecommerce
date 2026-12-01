@@ -1,0 +1,70 @@
+{%- comment -%}
+  Seção "Sua jornada começa aqui" (embalagem) — v2, fundo navy.
+  Portado de docs/app/app.js (bloco EMBALAGEM de renderHome).
+{%- endcomment -%}
+<section class="package-section">
+  <div class="container">
+    <div class="package-section__grid">
+      <div class="package-section__image">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: alt: section.settings.image_alt, loading: 'lazy', widths: '600, 900, 1200', sizes: '(max-width: 920px) 100vw, 50vw' }}
+        {%- else -%}
+          <img src="{{ 'embalagem.png' | asset_url }}" alt="{{ section.settings.image_alt | escape }}" width="590" height="470" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow eyebrow--on-dark">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="package-section__quote">{{ section.settings.heading_pre }} <em>{{ section.settings.heading_accent }}</em></h2>
+        <p class="lead" style="color: var(--gray-300); max-width: 44ch;">{{ section.settings.text }}</p>
+        <div class="package-section__features">
+          {%- for block in section.blocks -%}
+            <div class="package-section__feature" {{ block.shopify_attributes }}>
+              <span class="package-section__feature-icon">{% render 'icon', name: block.settings.icon, size: 18 %}</span>
+              {{ block.settings.text }}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Destaque embalagem",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagem", "info": "Se vazio, usa a foto da caixa que vem no tema." },
+    { "type": "text", "id": "image_alt", "label": "Texto alternativo", "default": "Caixa de papelão kraft da minhaprotese.com.br com curva navy e ponto laranja" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Cuidado em cada detalhe" },
+    { "type": "text", "id": "heading_pre", "label": "Título", "default": "Chega protegido" },
+    { "type": "text", "id": "heading_accent", "label": "Título — destaque amarelo", "default": "e com nota fiscal." },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Cada pedido sai em embalagem reforçada, e o código de rastreio chega pelo WhatsApp." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Item",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícone", "default": "package", "options": [
+          { "value": "package", "label": "Caixa" },
+          { "value": "receipt", "label": "Nota / check" },
+          { "value": "truck", "label": "Caminhão" },
+          { "value": "shield", "label": "Escudo" }
+        ] },
+        { "type": "text", "id": "text", "label": "Texto", "default": "Embalagem reforçada" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Destaque embalagem",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "package", "text": "Embalagem reforçada" } },
+        { "type": "feature", "settings": { "icon": "receipt", "text": "Nota fiscal incluída" } },
+        { "type": "feature", "settings": { "icon": "truck", "text": "Código de rastreio pelo WhatsApp" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
